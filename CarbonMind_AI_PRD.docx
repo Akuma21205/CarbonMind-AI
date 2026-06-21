@@ -1,0 +1,306 @@
+CarbonMind AI — Personal Carbon Footprint Coach
+
+Google Virtual Prompt War | Challenge 3: Carbon Footprint Reduction
+
+
+Chosen Vertical
+Climate Tech / Personal Sustainability
+
+Problem Statement
+Climate change is the defining challenge of our era, yet individual action remains fragmented and uninformed. Despite rising environmental awareness, most people struggle to translate concern into measurable behaviour change due to five key barriers:
+BarrierDescriptionOpaque ImpactPeople don't know which daily habits contribute most to their footprintData ParalysisRaw numbers like "480 kg CO2/month" are meaningless without contextGeneric AdviceExisting tools offer one-size-fits-all tips that don't fit individual lifestylesHabit Drop-offWithout reinforcement loops, eco-friendly habits rarely survive beyond a weekNo Action PathAwareness exists but personalised, step-by-step action plans do not
+CarbonMind AI bridges this gap — transforming raw carbon data into a personalised, gamified, AI-powered daily coaching experience that drives measurable environmental impact.
+
+Solution Overview
+CarbonMind AI is an intelligent sustainability companion that combines carbon footprint estimation, LangGraph multi-agent reasoning, behavioural gamification, and what-if simulation into a single cohesive product. It is not a calculator — it is a coach.
+PillarWhat It DoesUnderstandCarbon Impact Score (0–100) across five life domainsTrackWeekly and monthly emissions dashboard with trend analysisReduceAI-generated personalised action plans with CO2 savings in kg and INRSimulateWhat-If engine — model lifestyle changes before committingSustainStreak system, achievement badges, and community benchmarking
+
+Architecture — LangGraph Multi-Agent Orchestration
+The system uses a LangGraph StateGraph as the central orchestrator. Each agent operates as a typed node with conditional edges, enabling the AI to reason, branch, and retry without human intervention.
+┌─────────────────────────────────────────────────────────────────────┐
+│                        Next.js 14 Frontend                          │
+│     Chat Interface  |  Dashboard  |  Goals  |  Simulator  |  OCR   │
+└───────────────────────────────┬─────────────────────────────────────┘
+                                │  REST / WebSocket (SSE)
+┌───────────────────────────────▼─────────────────────────────────────┐
+│              FastAPI Backend  (Auth · Rate Limiting · CORS)         │
+└───────────────────────────────┬─────────────────────────────────────┘
+                                │
+┌───────────────────────────────▼─────────────────────────────────────┐
+│                  LangGraph StateGraph Orchestrator                  │
+│                                                                     │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌────────┐  │
+│  │   Profile    │→ │   Insight    │→ │   Planner    │→ │  Sim   │  │
+│  │    Agent     │  │    Agent     │  │    Agent     │  │ Agent  │  │
+│  └──────────────┘  └──────────────┘  └──────────────┘  └────────┘  │
+│         ↑ conditional edges / retry logic via StateGraph ↑          │
+└───────────────────────────────┬─────────────────────────────────────┘
+                                │  Function Calling + Streaming
+┌───────────────────────────────▼─────────────────────────────────────┐
+│              Gemini 2.5 Flash  (per-agent system instructions)      │
+└──────────────────────┬──────────────────────┬───────────────────────┘
+                       │                      │
+             ┌─────────▼──────┐    ┌──────────▼──────────┐
+             │  SQLite DB     │    │  Emission Factors   │
+             │  Users · Goals │    │  (IPCC AR6 /        │
+             │  Habits · Logs │    │   India MoEFCC)     │
+             └────────────────┘    └─────────────────────┘
+Agent Responsibilities
+AgentResponsibilitiesGemini IntegrationProfile AgentParse lifestyle inputs; calculate monthly CO2; compute Carbon Impact Score per domainFunction calling → structured JSON schemaInsight AgentDetect behavioural patterns; identify high-impact sources; explain trends in plain languageStreaming response; analyst system instructionPlanner AgentBreak goals into weekly actions; assign CO2 savings; monitor completionFunction calling; conditional retry on invalid planSimulation AgentEvaluate what-if scenarios; compute projected savings; compare current vs modified lifestyleMulti-turn context; streaming output
+
+Tech Stack
+LayerTechnologyJustificationFrontendNext.js 14 (App Router)SSR, file-based routing, streaming UIUI ComponentsTailwind CSS + shadcn/uiRapid accessible component developmentChartsRechartsResponsive, colorblind-friendly D3-based chartsBackendFastAPI + Python 3.11Async, typed, auto-docs via OpenAPIValidationPydantic v2Runtime type safety for all agent I/OAI OrchestrationLangGraph (StateGraph)Typed multi-agent graph with conditional edgesLLMGemini 2.5 FlashFast; function calling; multimodal (OCR stretch)DatabaseSQLite + SQLAlchemyZero-config; sufficient for MVP scopeTestingPytest + HTTPXUnit tests for agents; integration tests for APISecuritypython-jose + passlibJWT auth; bcrypt password hashingDeploymentVercel (FE) + Railway (BE)Free tier; single-branch deploy from GitHub
+
+How The Solution Works
+1. Carbon Footprint Calculator & Impact Score
+Users complete a structured onboarding form across five life domains. The Profile Agent processes inputs using IPCC AR6 and India MoEFCC emission factors.
+DomainKey InputsEmission FactorTransportationkm/week by mode (car, metro, bike, flights)Car: 0.192 kg CO2/km (India avg)EnergyMonthly kWh, fuel type, solar usageIndia grid: 0.716 kg CO2/kWhFoodMeat frequency, food waste, local vs importedBeef: 27 kg CO2/kg; Veg: 2 kg CO2/kgShoppingOnline orders/week, clothing purchases/yearFast fashion: ~33 kg CO2/garmentWasteBins/week, recycling habits, compostingLandfill: ~0.5 kg CO2e/kg waste
+Carbon Impact Score Output Example:
+Transportation: 48/100  (Needs Improvement)
+Food:           82/100  (Excellent)
+Energy:         71/100  (Good)
+Shopping:       65/100  (Moderate)
+Waste:          88/100  (Excellent)
+Overall Score:  72/100
+Scores are calculated relative to the India national average — users understand 72/100 instantly; they don't understand "450 kg CO2/month."
+
+2. Conversational AI Coaching Interface
+A real-time chat panel uses Next.js SSE streaming + Gemini streaming API. The Insight Agent responds with specific, quantified coaching rather than generic tips.
+Example interaction:
+
+User: "How do I reduce my transport footprint this month?"
+CarbonMind: "Your car commute accounts for 218 kg CO2/month — 48% of your total footprint. Replacing just 2 round trips per week with metro would save approximately 34 kg CO2 and ₹920 in fuel costs. Want me to add this as a weekly goal?"
+
+
+3. What-If Simulation Engine
+The Simulation Agent processes hypothetical lifestyle changes and returns projected CO2 delta values. Interactive sliders on the frontend let users model scenarios before committing.
+ScenarioCurrentAfter ChangeMonthly SavingBike to work 3x/week218 kg164 kg54 kg CO2 + ₹1,400Switch to vegetarian 4x/week89 kg67 kg22 kg CO2Install rooftop solar (2kW)112 kg58 kg54 kg CO2 + ₹3,200Reduce flights by 50%95 kg47 kg48 kg CO2
+
+4. Goal-Based Sustainability Planner
+Users select a sustainability goal. The Planner Agent decomposes it into weekly micro-actions with CO2 savings attached.
+Example:
+Goal: Reduce emissions by 20% in 30 days
+
+Week 1: Carpool twice                            → -18 kg CO2
+Week 2: Zero food waste + 3 vegetarian meals     → -15 kg CO2
+Week 3: Replace 3 online orders with local buys  → -8 kg CO2
+Week 4: Air-dry laundry; turn off standby        → -6 kg CO2
+
+Projected total: -47 kg CO2  |  Score improvement: +9 points
+
+5. Streak & Achievement System
+Behavioural change requires positive reinforcement loops. CarbonMind includes a streak tracker and badge system persisted in SQLite.
+BadgeTrigger Condition🌱 First StepComplete onboarding + first footprint calculation🚲 Pedal PowerLog 5 consecutive days of bike/walk commute🥗 Green PlateComplete 7-day vegetarian meal streak⚡ Energy SaverReduce energy emissions 10% month-over-month🏆 Carbon HeroAchieve 20% overall footprint reduction in 30 days📅 30-Day Streak30 consecutive days of habit logging
+
+6. Community Benchmarking
+Anonymised aggregate data from SQLite enables city-level and age-group comparisons. No personal data is shared — only server-side aggregates.
+Dashboard Insight Cards:
+
+"Your footprint of 450 kg CO2/month is 23% lower than the Hyderabad average (584 kg)."
+"You are in the top 31% of users aged 18–25 on food emissions."
+"This week's top action in your city: Metro commute — adopted by 1,240 users."
+
+
+7. Weekly AI-Generated Sustainability Report
+Every Monday the Insight Agent auto-generates a personalised weekly summary, streamed via Gemini and stored as a user report. Equivalencies make abstract CO2 numbers tangible.
+Example weekly report:
+Week of June 16–22, 2026
+
+You saved 8.3 kg CO2 this week — equivalent to planting 0.4 trees
+or driving 43 fewer km.
+
+Transport score: 48 → 55 (+7 points)
+Food:           Stable at 82
+Shopping:       Dipped to 60 — 2 extra deliveries this week
+
+This week's priority action: Switch Wednesday's car trip to metro.
+Saves 17 kg CO2 and ₹460 over the next 4 weeks.
+
+8. Carbon Offset Recommendation Panel
+After calculating residual footprint (emissions remaining after all planned reductions), CarbonMind suggests Gold Standard certified offset projects.
+Residual footprint: 180 kg CO2/month after your planned reductions.
+
+Offset options:
+- Wind Farm — Rajasthan:          Offset 200 kg CO2 for ₹420 (Gold Standard)
+- Clean Cookstoves — Bihar:       Offset 200 kg CO2 for ₹380
+- Mangrove Restoration — Sundarbans: Offset 200 kg CO2 for ₹650
+
+Note: CarbonMind is not a transaction platform.
+Links redirect to verified third-party registries.
+
+9. Gemini Function Calling Implementation
+Each agent uses Gemini 2.5 Flash with a dedicated system instruction and structured output schema enforced via function calling.
+python# Example: Profile Agent function schema
+tools = [{
+    "name": "calculate_carbon_profile",
+    "description": "Compute monthly CO2 emissions and Carbon Impact Score",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "total_kg_co2_month": {"type": "number"},
+            "domain_scores":      {"type": "object"},
+            "highest_source":     {"type": "string"},
+            "impact_percentage":  {"type": "number"},
+            "overall_score":      {"type": "integer", "minimum": 0, "maximum": 100}
+        },
+        "required": ["total_kg_co2_month", "domain_scores", "overall_score"]
+    }
+}]
+
+Stretch Feature — Multimodal Bill OCR
+
+⚠️ Stretch Feature — implement only if core features are complete by Day 2 morning.
+
+Gemini 2.5 Flash natively supports image and PDF input. Users can photograph or upload electricity bills, fuel receipts, or airline e-tickets. The model extracts consumption data and auto-populates the carbon calculator — eliminating manual entry.
+StepActionTechnology1User uploads electricity bill (image/PDF)Next.js file upload component2Frontend converts to base64, sends to FastAPIFormData → base643FastAPI forwards to Gemini Vision endpointGemini 2.5 Flash multimodal4Gemini extracts: kWh, billing period, providerStructured JSON via function calling5Profile Agent updates energy domainLangGraph StateGraph6Carbon score recalculated, dashboard refreshedWebSocket push
+python# Gemini multimodal bill extraction
+response = genai_client.generate_content([{
+    "role": "user",
+    "parts": [
+        {"inline_data": {"mime_type": "image/jpeg", "data": base64_image}},
+        {"text": "Extract electricity consumption in kWh, billing period, and provider. Return structured JSON only."}
+    ]
+}])
+
+Folder Structure
+carbonmind-ai/
+├── frontend/                          # Next.js 14 App Router
+│   ├── app/
+│   │   ├── (auth)/login/page.tsx
+│   │   ├── dashboard/page.tsx
+│   │   ├── chat/page.tsx
+│   │   ├── goals/page.tsx
+│   │   ├── simulator/page.tsx
+│   │   └── ocr/page.tsx              # Stretch: bill OCR
+│   ├── components/
+│   │   ├── CarbonScoreCard.tsx
+│   │   ├── DomainChart.tsx            # Recharts, colorblind-safe palette
+│   │   ├── StreakBadge.tsx
+│   │   ├── WhatIfSlider.tsx
+│   │   └── WeeklyReport.tsx
+│   └── lib/api.ts
+│
+├── backend/                           # FastAPI
+│   ├── app/
+│   │   ├── agents/
+│   │   │   ├── profile_agent.py       # Emission calc + Carbon Score
+│   │   │   ├── insight_agent.py       # Behavioural pattern detection
+│   │   │   ├── planner_agent.py       # Goal → weekly action breakdown
+│   │   │   └── simulation_agent.py    # What-if scenario engine
+│   │   ├── orchestrator/
+│   │   │   └── langgraph_graph.py     # StateGraph definition
+│   │   ├── services/
+│   │   │   ├── carbon_calculator.py   # IPCC AR6 / MoEFCC emission factors
+│   │   │   ├── goal_tracker.py
+│   │   │   ├── streak_engine.py
+│   │   │   ├── community_stats.py
+│   │   │   └── report_generator.py    # Weekly AI report
+│   │   ├── models/
+│   │   │   └── schemas.py             # Pydantic v2 models
+│   │   ├── api/
+│   │   │   ├── routes_auth.py
+│   │   │   ├── routes_carbon.py
+│   │   │   ├── routes_chat.py         # SSE streaming endpoint
+│   │   │   ├── routes_goals.py
+│   │   │   └── routes_ocr.py          # Stretch
+│   │   ├── db/
+│   │   │   └── database.py
+│   │   └── main.py
+│   └── tests/
+│       ├── test_agents.py
+│       ├── test_calculator.py
+│       └── test_api.py
+│
+├── emission_factors/
+│   ├── india_moefcc_2023.json
+│   └── ipcc_ar6_factors.json
+│
+├── .env.example
+├── requirements.txt
+└── README.md
+
+Implementation Roadmap — 2-Day Sprint
+Day 1 (June 20) — Core Backend + Agent Logic
+Morning
+
+Initialise GitHub repo (public, single branch)
+Set up FastAPI project + SQLite + SQLAlchemy models
+Implement emission_factors JSON + carbon_calculator.py
+Build Profile Agent with Gemini function calling
+
+Afternoon
+
+Build Insight Agent (pattern detection, streaming)
+Build Planner Agent (goal → weekly action breakdown)
+Build Simulation Agent (what-if computation)
+Wire LangGraph StateGraph orchestrator
+
+Evening
+
+API routes for auth, carbon calculation, chat SSE
+Streak engine + community_stats aggregation
+Pytest unit tests: agents + calculator
+First commit + push
+
+
+Day 2 (June 21–22) — Frontend + Polish + README
+Morning
+
+Bootstrap Next.js 14 app + Tailwind + shadcn/ui
+Build Dashboard: Carbon Score card + domain Recharts
+Build Chat page with SSE streaming display
+Build Goals page with weekly action checklist
+
+Afternoon
+
+Build Simulator page with interactive sliders
+Add Streak badges + Community comparison cards
+Add Weekly Report panel
+Carbon Offset recommendation section
+
+Evening
+
+[Stretch] OCR upload page if time permits
+Integration tests: full user journey API flow
+Write README.md
+Final commit + push before deadline
+
+
+Evaluation Alignment
+CriteriaTierHow CarbonMind Addresses ItSmart dynamic assistantHIGHLangGraph 4-agent orchestration; each agent specialises and hands off typed stateLogical decision makingHIGHGemini function calling enforces typed JSON output; conditional graph edges for retry and branchingReal-world usabilityHIGHINR cost savings per recommendation; city benchmarks; weekly reports; offset marketplace linksCode qualityMEDModular agent files; Pydantic v2 schemas; type hints throughout; OpenAPI auto-docs via FastAPISecurityMEDJWT auth; bcrypt; Pydantic input validation; .env for secrets; per-user rate limitingEfficiencyMEDGemini 2.5 Flash (low-latency); SQLite with indexed queries; SSE avoids polling overheadTestingMEDPytest unit tests for agents and calculator; HTTPX integration tests for API routesAccessibilityLOWshadcn/ui ARIA roles; Recharts colorblind-safe palette; keyboard navigation; responsive mobile layout
+
+Assumptions
+
+Carbon emission estimates are based on IPCC AR6 and India MoEFCC 2023 national inventory data
+Emission factors are averaged at national level; regional grid variation is not modelled in the MVP
+User-provided lifestyle data is assumed accurate; the system does not verify inputs independently
+Community benchmarks use anonymised aggregate data only; no personal data is shared between users
+Carbon offset links are informational and advisory; CarbonMind is not a transaction or financial services platform
+INR cost savings are estimated using average Indian fuel, electricity, and public transport tariff data (2024–25)
+All AI recommendations are generated by Gemini 2.5 Flash and are advisory in nature
+The system prioritises practical, achievable actions over theoretical sustainability strategies
+
+
+Emission Factor Sources
+SourceCoverageUsed ForIPCC AR6 (2021)GlobalGWP-100 factors for transport, food, energyIndia MoEFCC 2023IndiaNational grid emission factor: 0.716 kg CO2/kWhDEFRA UK 2023ReferenceVehicle emission factors by fuel typeOur World in DataGlobalFood emission factors (kg CO2e per kg food item)GHG ProtocolGlobalScope 1, 2, 3 categorisation methodology
+
+Setup & Running Locally
+bash# Clone repo
+git clone https://github.com/<your-username>/carbonmind-ai
+cd carbonmind-ai
+
+# Backend
+cd backend
+pip install -r requirements.txt
+cp .env.example .env        # Add your GEMINI_API_KEY here
+uvicorn app.main:app --reload
+
+# Frontend (new terminal)
+cd frontend
+npm install
+npm run dev
+
+Live Demo
+[Add deployment URL here after deploying to Vercel + Railway]
+
+Built for Google Virtual Prompt War — Challenge 3: Help individuals understand, track, and reduce their carbon footprint through simple actions and personalised insights.

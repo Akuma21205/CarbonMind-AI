@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CarbonMind AI - Sustainability Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9ff",
+                    "secondary-container": "#baecbc",
+                    "on-tertiary-container": "#ffb6cc",
+                    "background": "#f3faff",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#406c46",
+                    "secondary": "#3c6842",
+                    "on-tertiary-fixed-variant": "#7f2349",
+                    "tertiary-fixed-dim": "#ffb1c8",
+                    "tertiary-container": "#923258",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#ccdbf3",
+                    "outline-variant": "#bfcaba",
+                    "secondary-fixed": "#bdefbf",
+                    "surface-tint": "#1b6d24",
+                    "tertiary-fixed": "#ffd9e2",
+                    "surface-container-high": "#dce9ff",
+                    "outline": "#707a6c",
+                    "surface": "#ffffff",
+                    "on-primary-container": "#8bdd86",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#0d631b",
+                    "secondary-fixed-dim": "#a2d2a4",
+                    "surface-container": "#e6eeff",
+                    "on-surface": "#0d1c2e",
+                    "surface-container-highest": "#d5e3fc",
+                    "inverse-primary": "#88d982",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#002203",
+                    "surface-variant": "#d5e3fc",
+                    "tertiary": "#741a41",
+                    "primary-fixed-dim": "#88d982",
+                    "on-primary-fixed-variant": "#005312",
+                    "primary": "#00490e",
+                    "inverse-surface": "#233144",
+                    "on-background": "#0d1c2e",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#a3f69c",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#eff4ff",
+                    "on-surface-variant": "#40493d",
+                    "on-secondary-fixed-variant": "#24502c",
+                    "on-tertiary-fixed": "#3e001d",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#002109"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "xxl": "24px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "margin-desktop": "40px",
+                    "stack-lg": "32px",
+                    "container-max-width": "1280px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-nav {
+            background: rgba(248, 249, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .ambient-shadow {
+            box-shadow: 0 4px 20px -2px rgba(13, 99, 27, 0.08);
+            transition: box-shadow 0.3s ease;
+        }
+        .ambient-shadow:hover {
+            box-shadow: 0 8px 30px -4px rgba(13, 99, 27, 0.12);
+        }
+        body {
+            background-color: #f3faff;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 glass-nav shadow-sm">
+<div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-headline-md" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">CarbonMind AI</span>
+</div>
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Features</a>
+</nav>
+<div class="flex items-center">
+<button class="bg-primary text-on-primary px-stack-md py-stack-sm rounded-lg font-label-md hover:opacity-90 transition-opacity">
+                    Sign In
+                </button>
+</div>
+</div>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative overflow-hidden px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto py-24 md:py-32">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-center">
+<div class="z-10">
+<h1 class="font-headline-xl text-headline-xl text-on-background mb-stack-md leading-tight">
+                        Track your Carbon Footprint. <span class="text-primary">Empower your future.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-lg">
+                        Harness the power of AI to understand your environmental impact and receive personalized coaching for a sustainable lifestyle.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-stack-md">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-headline-md shadow-md hover:shadow-lg transition-all transform hover:-translate-y-1">
+                            Get Started
+                        </button>
+<button class="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-xl font-headline-md hover:bg-opacity-80 transition-all">
+                            View Demo
+                        </button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/5 rounded-xxl blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<img alt="Sustainable Tech" class="relative rounded-xxl w-full h-[500px] object-cover shadow-2xl transform group-hover:scale-[1.02] transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAom0QR2QwY_qwrIyCyF-WgCo_Jm0-RTrAMRIBElezohfrtpd_2IVwdv5o7y5d-BzUi6wHNlDJDT9B5jum8BVZ5wlmZITCPNZk0bTuZgzQL_6P0eDMWQYQc-hl2scKRJfECGiDtDDReZMTWIlieUvXRcGem1UHPUMRpA7u_tTbSGzE8UbLT3UUvcU2JT_a2edrgKXm0Ac44gjXjJvtUWxCDVMzga7hsUYX6Bk3_QQcWLHSuu3RcLi-IRt5a_M6eRefFHD7Ojr8iU-Nf"/>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="bg-surface-container-low/30 py-24 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max-width mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg mb-stack-sm">Why Choose CarbonMind?</h2>
+<div class="w-24 h-1.5 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Feature Card 1 -->
+<div class="bg-surface p-6 rounded-xxl ambient-shadow flex flex-col gap-stack-md border border-white">
+<div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Smart Logging</h3>
+<p class="font-body-md text-on-surface-variant">
+                            Automatically track your emissions from bills, commutes, and daily habits with high-precision AI algorithms that learn your routine.
+                        </p>
+</div>
+<!-- Feature Card 2 -->
+<div class="bg-surface p-6 rounded-xxl ambient-shadow flex flex-col gap-stack-md border border-white">
+<div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">AI Coaching</h3>
+<p class="font-body-md text-on-surface-variant">
+                            Get personalized, real-time advice on how to reduce your footprint based on your specific lifestyle data and environmental goals.
+                        </p>
+</div>
+<!-- Feature Card 3 -->
+<div class="bg-surface p-6 rounded-xxl ambient-shadow flex flex-col gap-stack-md border border-white">
+<div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">flag</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Goal Tracking</h3>
+<p class="font-body-md text-on-surface-variant">
+                            Set sustainability targets and visualize your progress with intuitive dashboards and milestone tracking that keeps you motivated.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max-width mx-auto bg-primary rounded-xxl p-12 relative overflow-hidden text-center">
+<div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+<div class="absolute w-64 h-64 bg-white rounded-full -top-32 -left-32"></div>
+<div class="absolute w-96 h-96 bg-white rounded-full -bottom-48 -right-48"></div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-primary mb-stack-md">Ready to make a difference?</h2>
+<p class="font-body-lg text-on-primary/90 mb-stack-lg max-w-2xl mx-auto">
+                    Join thousands of eco-conscious individuals and organizations using CarbonMind AI to create a greener future today.
+                </p>
+<button class="bg-white text-primary px-10 py-4 rounded-xl font-bold hover:bg-opacity-90 transition-all shadow-xl">
+                    Create Your Free Account
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low mt-24">
+<div class="max-w-container-max-width mx-auto py-stack-lg px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-headline-md">eco</span>
+<span class="font-headline-md text-headline-md text-primary">CarbonMind AI</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                © 2024 CarbonMind AI. All rights reserved.
+            </p>
+<div class="flex gap-stack-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Documentation</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+                header.style.backgroundColor = 'rgba(248, 249, 255, 0.95)';
+            } else {
+                header.classList.remove('shadow-md');
+                header.style.backgroundColor = 'rgba(248, 249, 255, 0.8)';
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,626 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "last_updated": "2026-06",
+    "description": "Enhanced emission factors for CarbonMind AI — India-focused",
+    "primary_sources": [
+      "India MoEFCC National Inventory 2023",
+      "IPCC AR6 (2021)",
+      "DEFRA UK 2023",
+      "Our World in Data / Poore & Nemecek 2018",
+      "GHG Protocol Scope 3",
+      "IEA Electricity Emissions 2023",
+      "Central Electricity Authority (CEA) India 2023"
+    ]
+  },
+
+  "grid_electricity": {
+    "factor": 0.716,
+    "unit": "kg CO2e/kWh",
+    "source": "India MoEFCC 2023",
+    "description": "India national average grid emission factor"
+  },
+
+  "cooking": {
+    "lpg": {
+      "factor": 2.983,
+      "unit": "kg CO2e/kg",
+      "source": "India MoEFCC 2023",
+      "description": "LPG combustion for cooking"
+    },
+    "png": {
+      "factor": 2.0,
+      "unit": "kg CO2e/kg",
+      "source": "India MoEFCC 2023",
+      "description": "Piped Natural Gas"
+    },
+    "firewood_biomass": {
+      "factor": 1.747,
+      "unit": "kg CO2e/kg",
+      "source": "IPCC AR6",
+      "description": "Biomass/firewood combustion; common in rural India"
+    },
+    "kerosene": {
+      "factor": 2.538,
+      "unit": "kg CO2e/litre",
+      "source": "India MoEFCC 2023",
+      "description": "Kerosene stove combustion"
+    },
+    "induction_cooktop": {
+      "factor": 0.716,
+      "unit": "kg CO2e/kWh",
+      "source": "Derived from India grid factor",
+      "description": "Induction cooktop — same as grid electricity factor; reference per kWh consumed"
+    }
+  },
+
+  "transport": {
+    "car_petrol": {
+      "factor": 0.192,
+      "unit": "kg CO2e/km",
+      "source": "India MoEFCC 2023 / DEFRA 2023",
+      "description": "Average Indian petrol car"
+    },
+    "car_diesel": {
+      "factor": 0.171,
+      "unit": "kg CO2e/km",
+      "source": "DEFRA 2023",
+      "description": "Average Indian diesel car"
+    },
+    "car_cng": {
+      "factor": 0.148,
+      "unit": "kg CO2e/km",
+      "source": "IPCC AR6 / India MoEFCC 2023",
+      "description": "CNG car; common in Delhi and Mumbai"
+    },
+    "car_electric": {
+      "factor": 0.143,
+      "unit": "kg CO2e/km",
+      "source": "Derived: India grid 0.716 kg CO2e/kWh × 0.2 kWh/km avg consumption",
+      "description": "Electric car on Indian grid; lower in states with more renewables"
+    },
+    "two_wheeler_petrol": {
+      "factor": 0.113,
+      "unit": "kg CO2e/km",
+      "source": "India MoEFCC 2023",
+      "description": "Petrol scooter/motorcycle"
+    },
+    "two_wheeler_electric": {
+      "factor": 0.036,
+      "unit": "kg CO2e/km",
+      "source": "Derived: India grid 0.716 × 0.05 kWh/km avg consumption",
+      "description": "Electric scooter/e-bike on Indian grid"
+    },
+    "auto_rickshaw_petrol": {
+      "factor": 0.130,
+      "unit": "kg CO2e/km",
+      "source": "India MoEFCC 2023",
+      "description": "Petrol auto-rickshaw; per passenger assuming 1.5 avg occupancy"
+    },
+    "auto_rickshaw_cng": {
+      "factor": 0.068,
+      "unit": "kg CO2e/km",
+      "source": "India MoEFCC 2023",
+      "description": "CNG auto-rickshaw; primary mode in most Indian cities"
+    },
+    "metro": {
+      "factor": 0.031,
+      "unit": "kg CO2e/km",
+      "source": "India MoEFCC 2023",
+      "description": "Indian metro rail (electrified); Hyderabad Metro uses renewable mix"
+    },
+    "bus_diesel": {
+      "factor": 0.089,
+      "unit": "kg CO2e/km",
+      "source": "India MoEFCC 2023",
+      "description": "Urban diesel bus per passenger"
+    },
+    "bus_electric": {
+      "factor": 0.022,
+      "unit": "kg CO2e/km",
+      "source": "Derived from India grid + PMPML/BMTC electric bus data",
+      "description": "Electric city bus per passenger; increasingly deployed in Hyderabad, Pune, Bangalore"
+    },
+    "cab_taxi_petrol": {
+      "factor": 0.192,
+      "unit": "kg CO2e/km",
+      "source": "DEFRA 2023 / India MoEFCC 2023",
+      "description": "Ola/Uber petrol cab; single occupancy assumed"
+    },
+    "carpooling_2_people": {
+      "factor": 0.096,
+      "unit": "kg CO2e/km",
+      "source": "Derived: car_petrol / 2 occupants",
+      "description": "Carpooling with 2 people in a petrol car; per person"
+    },
+    "carpooling_3_plus": {
+      "factor": 0.064,
+      "unit": "kg CO2e/km",
+      "source": "Derived: car_petrol / 3 occupants",
+      "description": "Carpooling with 3+ people; per person"
+    },
+    "train_indian_railway": {
+      "factor": 0.012,
+      "unit": "kg CO2e/km",
+      "source": "Indian Railways Annual Report 2023 / IPCC AR6",
+      "description": "Indian Railways per passenger km; one of lowest globally due to electrification drive"
+    },
+    "domestic_flight": {
+      "factor": 0.255,
+      "unit": "kg CO2e/km",
+      "source": "DEFRA 2023",
+      "description": "Domestic flight per passenger km, economy class"
+    },
+    "international_flight_economy": {
+      "factor": 0.195,
+      "unit": "kg CO2e/km",
+      "source": "DEFRA 2023",
+      "description": "International flight per passenger km, economy; includes radiative forcing"
+    },
+    "international_flight_business": {
+      "factor": 0.429,
+      "unit": "kg CO2e/km",
+      "source": "DEFRA 2023",
+      "description": "International flight per passenger km, business class"
+    },
+    "bicycle": {
+      "factor": 0.0,
+      "unit": "kg CO2e/km",
+      "description": "Zero direct emissions"
+    },
+    "walking": {
+      "factor": 0.0,
+      "unit": "kg CO2e/km",
+      "description": "Zero direct emissions"
+    }
+  },
+
+  "food": {
+    "beef": {
+      "factor": 27.0,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data / Poore & Nemecek 2018"
+    },
+    "lamb": {
+      "factor": 39.2,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data",
+      "description": "Imported/Western lamb; see mutton for Indian goat meat"
+    },
+    "mutton_goat": {
+      "factor": 20.0,
+      "unit": "kg CO2e/kg",
+      "source": "FAO / Our World in Data",
+      "description": "Indian goat meat (commonly called mutton); lower than lamb due to different rearing"
+    },
+    "pork": {
+      "factor": 12.1,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data"
+    },
+    "chicken": {
+      "factor": 6.9,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data"
+    },
+    "fish_freshwater": {
+      "factor": 6.1,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data",
+      "description": "Freshwater fish; farmed"
+    },
+    "prawns_shrimp": {
+      "factor": 26.7,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data / Poore & Nemecek 2018",
+      "description": "Farmed shrimp; very high due to mangrove destruction and pond management"
+    },
+    "eggs": {
+      "factor": 4.5,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data"
+    },
+    "dairy_milk": {
+      "factor": 3.2,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data"
+    },
+    "paneer": {
+      "factor": 8.0,
+      "unit": "kg CO2e/kg",
+      "source": "Derived: ~2.5kg milk per kg paneer × 3.2 kg CO2e/kg milk",
+      "description": "Indian cottage cheese; high dairy concentration"
+    },
+    "vegetables": {
+      "factor": 2.0,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data"
+    },
+    "fruits": {
+      "factor": 1.1,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data / Poore & Nemecek 2018"
+    },
+    "rice": {
+      "factor": 4.0,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data",
+      "description": "Paddy rice; high due to methane from flooded fields"
+    },
+    "wheat_flour": {
+      "factor": 1.4,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data / Poore & Nemecek 2018"
+    },
+    "legumes_pulses": {
+      "factor": 0.9,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data",
+      "description": "Dal, lentils, chickpeas — extremely low footprint protein source"
+    },
+    "nuts": {
+      "factor": 2.3,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data / Poore & Nemecek 2018",
+      "description": "Average across cashews, peanuts, almonds"
+    },
+    "coffee": {
+      "factor": 28.5,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data",
+      "description": "Per kg of roasted coffee beans; high due to deforestation and processing"
+    },
+    "tea": {
+      "factor": 3.3,
+      "unit": "kg CO2e/kg",
+      "source": "Carbon Trust UK",
+      "description": "Per kg of dry tea; includes processing and packaging"
+    },
+    "sugar": {
+      "factor": 1.87,
+      "unit": "kg CO2e/kg",
+      "source": "GHG Protocol / IPCC AR6"
+    },
+    "cooking_oil": {
+      "factor": 3.3,
+      "unit": "kg CO2e/kg",
+      "source": "Our World in Data",
+      "description": "Sunflower/palm/groundnut oil average"
+    },
+    "bottled_water": {
+      "factor": 0.31,
+      "unit": "kg CO2e/litre",
+      "source": "GHG Protocol Scope 3",
+      "description": "Includes plastic bottle manufacturing and transport"
+    },
+    "food_waste_landfill": {
+      "factor": 0.5,
+      "unit": "kg CO2e/kg waste",
+      "source": "IPCC AR6",
+      "description": "Food waste sent to landfill; methane generation"
+    },
+    "food_waste_composted": {
+      "factor": 0.01,
+      "unit": "kg CO2e/kg waste",
+      "source": "IPCC AR6",
+      "description": "Composted food waste; near-zero emissions"
+    }
+  },
+
+  "shopping": {
+    "fast_fashion_garment": {
+      "factor": 33.4,
+      "unit": "kg CO2e/garment",
+      "source": "GHG Protocol Scope 3",
+      "description": "Average fast fashion item; includes manufacturing and transport"
+    },
+    "sustainable_fashion_garment": {
+      "factor": 12.0,
+      "unit": "kg CO2e/garment",
+      "source": "GHG Protocol Scope 3 / Textile Exchange 2023",
+      "description": "Organic/recycled material clothing; lower production footprint"
+    },
+    "second_hand_garment": {
+      "factor": 0.5,
+      "unit": "kg CO2e/garment",
+      "source": "WRAP UK 2023",
+      "description": "Thrift/second-hand clothing; near-zero manufacturing emissions"
+    },
+    "electronics_smartphone": {
+      "factor": 70.0,
+      "unit": "kg CO2e/unit",
+      "source": "GHG Protocol / Apple/Samsung lifecycle reports",
+      "description": "Average smartphone; manufacturing dominates (80% of lifetime footprint)"
+    },
+    "electronics_laptop": {
+      "factor": 322.0,
+      "unit": "kg CO2e/unit",
+      "source": "GHG Protocol / Dell/Lenovo lifecycle reports",
+      "description": "Average 15-inch laptop; manufacturing + transport"
+    },
+    "electronics_tv_40inch": {
+      "factor": 200.0,
+      "unit": "kg CO2e/unit",
+      "source": "GHG Protocol Scope 3",
+      "description": "40-inch LED TV manufacturing footprint"
+    },
+    "online_delivery_package": {
+      "factor": 0.5,
+      "unit": "kg CO2e/package",
+      "source": "DEFRA 2023",
+      "description": "Last-mile delivery by petrol van; average package"
+    },
+    "same_day_delivery_premium": {
+      "factor": 1.5,
+      "unit": "kg CO2e/package",
+      "source": "DEFRA 2023 / MIT CTL Research",
+      "description": "Same-day or express delivery; 3x standard due to sub-optimal routing"
+    }
+  },
+
+  "waste": {
+    "landfill_waste": {
+      "factor": 0.5,
+      "unit": "kg CO2e/kg waste",
+      "source": "IPCC AR6"
+    },
+    "recycled_waste": {
+      "factor": 0.02,
+      "unit": "kg CO2e/kg",
+      "source": "IPCC AR6"
+    },
+    "composted_waste": {
+      "factor": 0.01,
+      "unit": "kg CO2e/kg",
+      "source": "IPCC AR6"
+    },
+    "ewaste_mobile": {
+      "factor": 0.09,
+      "unit": "kg CO2e/kg e-waste",
+      "source": "GHG Protocol / UNEP 2023",
+      "description": "E-waste sent to landfill; excludes toxics, only GHG"
+    },
+    "plastic_single_use": {
+      "factor": 6.0,
+      "unit": "kg CO2e/kg plastic",
+      "source": "IPCC AR6",
+      "description": "Single-use plastic production; incineration or landfill"
+    }
+  },
+
+  "home_appliances": {
+    "description": "Energy consumption reference values in kWh per hour/cycle. Multiply by grid_electricity factor for CO2e.",
+    "ac_1_ton": {
+      "kwh_per_hour": 1.0,
+      "unit": "kWh/hr",
+      "description": "1-ton split AC (3-star BEE rated)"
+    },
+    "ac_1_5_ton": {
+      "kwh_per_hour": 1.5,
+      "unit": "kWh/hr",
+      "description": "1.5-ton split AC (3-star BEE rated); most common in Indian homes"
+    },
+    "ac_2_ton": {
+      "kwh_per_hour": 2.0,
+      "unit": "kWh/hr",
+      "description": "2-ton split AC (3-star BEE rated)"
+    },
+    "refrigerator_medium": {
+      "kwh_per_day": 1.0,
+      "unit": "kWh/day",
+      "description": "250–300L frost-free refrigerator; 3-star BEE"
+    },
+    "washing_machine_per_cycle": {
+      "kwh_per_cycle": 0.5,
+      "unit": "kWh/cycle",
+      "description": "Front-load or semi-auto; 5kg load"
+    },
+    "water_heater_geyser": {
+      "kwh_per_hour": 2.0,
+      "unit": "kWh/hr",
+      "description": "Electric geyser 2kW; common in Indian bathrooms"
+    },
+    "ceiling_fan": {
+      "kwh_per_hour": 0.075,
+      "unit": "kWh/hr",
+      "description": "Standard 48-inch ceiling fan"
+    },
+    "led_tv_40inch": {
+      "kwh_per_hour": 0.05,
+      "unit": "kWh/hr",
+      "description": "40-inch LED TV"
+    },
+    "desktop_computer": {
+      "kwh_per_hour": 0.15,
+      "unit": "kWh/hr",
+      "description": "Desktop PC with monitor; average use"
+    },
+    "laptop": {
+      "kwh_per_hour": 0.045,
+      "unit": "kWh/hr",
+      "description": "15-inch laptop; average use"
+    }
+  },
+
+  "digital_footprint": {
+    "description": "CO2e emissions from digital activity; based on IEA and Shift Project 2023 estimates",
+    "video_streaming_hd": {
+      "factor": 0.036,
+      "unit": "kg CO2e/hr",
+      "source": "IEA 2023 / The Shift Project",
+      "description": "HD video streaming (Netflix, YouTube, Hotstar) via WiFi on Indian grid"
+    },
+    "video_streaming_sd": {
+      "factor": 0.008,
+      "unit": "kg CO2e/hr",
+      "source": "IEA 2023",
+      "description": "SD video streaming via WiFi"
+    },
+    "video_call_hd": {
+      "factor": 0.016,
+      "unit": "kg CO2e/hr",
+      "source": "IEA 2023 / Carbon Trust",
+      "description": "HD video call (Zoom, Google Meet, Teams)"
+    },
+    "social_media_browsing": {
+      "factor": 0.006,
+      "unit": "kg CO2e/hr",
+      "source": "The Shift Project 2023",
+      "description": "General social media / web browsing"
+    },
+    "email_with_attachment": {
+      "factor": 0.000050,
+      "unit": "kg CO2e/email",
+      "source": "Mike Berners-Lee — How Bad Are Bananas? (2020)",
+      "description": "Email with 1MB attachment"
+    },
+    "ai_chatbot_query": {
+      "factor": 0.0023,
+      "unit": "kg CO2e/query",
+      "source": "Goldman Sachs 2024 / IEA AI Energy Report",
+      "description": "Single AI chatbot query (approximate; varies by model size)"
+    }
+  },
+
+  "solar_offset": {
+    "description": "Monthly CO2 savings from rooftop solar installation. India average 300+ sunny days/year.",
+    "per_kw_national_average": {
+      "kwh_per_month": 120,
+      "co2_saved_kg_per_month": 85.9,
+      "unit": "kg CO2e saved/kW/month",
+      "source": "MNRE India 2023 / Derived from national grid factor",
+      "description": "1 kW rooftop solar saves ~120 kWh/month nationally"
+    },
+    "per_kw_hyderabad": {
+      "kwh_per_month": 140,
+      "co2_saved_kg_per_month": 114.8,
+      "unit": "kg CO2e saved/kW/month",
+      "source": "MNRE / TSREDCO 2023",
+      "description": "Hyderabad has high solar irradiance; 1 kW generates ~140 kWh/month"
+    },
+    "per_kw_bangalore": {
+      "kwh_per_month": 130,
+      "co2_saved_kg_per_month": 84.2,
+      "unit": "kg CO2e saved/kW/month",
+      "source": "MNRE / KREDL 2023",
+      "description": "Karnataka grid is cleaner, so savings per kWh are lower"
+    }
+  },
+
+  "state_grid_factors": {
+    "description": "State-wise grid emission factors (kg CO2e/kWh). More coal-heavy states = higher factor. Source: CEA CO2 Baseline Database 2023.",
+    "telangana": {
+      "factor": 0.820,
+      "description": "Coal-heavy generation; higher than national average"
+    },
+    "andhra_pradesh": {
+      "factor": 0.798,
+      "description": "Mix of coal and renewables"
+    },
+    "karnataka": {
+      "factor": 0.648,
+      "description": "Significant hydro and solar; one of cleaner grids"
+    },
+    "tamil_nadu": {
+      "factor": 0.714,
+      "description": "Large wind capacity; near national average"
+    },
+    "maharashtra": {
+      "factor": 0.720,
+      "description": "Mixed coal + renewables"
+    },
+    "delhi": {
+      "factor": 0.841,
+      "description": "High dependence on thermal power; dirtiest major city grid"
+    },
+    "gujarat": {
+      "factor": 0.740,
+      "description": "Growing solar capacity"
+    },
+    "rajasthan": {
+      "factor": 0.790,
+      "description": "Large solar base but still coal-heavy thermal"
+    },
+    "uttar_pradesh": {
+      "factor": 0.830,
+      "description": "High coal dependence"
+    },
+    "west_bengal": {
+      "factor": 0.783,
+      "description": "Primarily thermal"
+    },
+    "kerala": {
+      "factor": 0.250,
+      "description": "Predominantly hydro; one of cleanest grids in India"
+    },
+    "himachal_pradesh": {
+      "factor": 0.120,
+      "description": "Almost entirely hydro; cleanest state grid in India"
+    },
+    "punjab": {
+      "factor": 0.670,
+      "description": "Mix of thermal and hydro"
+    },
+    "haryana": {
+      "factor": 0.805,
+      "description": "Primarily coal-based"
+    }
+  },
+
+  "india_averages": {
+    "monthly_per_capita_kg_co2": 583.0,
+    "annual_per_capita_tonnes": 2.5,
+    "global_average_annual_tonnes": 4.5,
+    "paris_agreement_target_tonnes": 2.0,
+    "india_ndc_2030_target_tonnes": 1.3,
+    "source": "India MoEFCC / IPCC AR6 / IEA 2023",
+    "city_averages_monthly_kg": {
+      "hyderabad": 584,
+      "bangalore": 542,
+      "delhi": 621,
+      "mumbai": 498,
+      "chennai": 561,
+      "pune": 523,
+      "kolkata": 591,
+      "ahmedabad": 548,
+      "jaipur": 512,
+      "kochi": 432
+    },
+    "age_group_averages_monthly_kg": {
+      "18_25": 410,
+      "26_35": 520,
+      "36_50": 620,
+      "51_plus": 540
+    }
+  },
+
+  "carbon_equivalences": {
+    "description": "Used by the Insight Agent to convert abstract CO2 numbers into tangible equivalencies for weekly reports and dashboard cards.",
+    "tree_absorbs_kg_co2_per_year": 21.0,
+    "tree_absorbs_kg_co2_per_month": 1.75,
+    "km_driven_petrol_car_per_kg_co2": 5.21,
+    "smartphones_charged_per_kg_co2": 121,
+    "hours_of_hd_streaming_per_kg_co2": 27.8,
+    "plastic_bottles_saved_per_kg_co2": 32,
+    "litres_of_petrol_per_kg_co2": 0.44,
+    "flights_hyderabad_mumbai_equivalent_kg": 89,
+    "flights_hyderabad_delhi_equivalent_kg": 104,
+    "source": "Derived from emission factors above; Mike Berners-Lee 2020"
+  },
+
+  "inr_rates": {
+    "description": "Average INR rates for cost savings calculation in recommendations. Source: India government fuel prices and utility tariffs 2025.",
+    "petrol_per_litre": 103.0,
+    "diesel_per_litre": 90.0,
+    "cng_per_kg": 82.0,
+    "lpg_per_kg": 85.0,
+    "electricity_per_kwh": 7.5,
+    "metro_per_km": 2.5,
+    "bus_per_km": 1.2,
+    "auto_cng_per_km": 18.0,
+    "cab_taxi_per_km": 14.0,
+    "petrol_car_fuel_efficiency_km_per_litre": 15.0,
+    "diesel_car_fuel_efficiency_km_per_litre": 18.0,
+    "two_wheeler_fuel_efficiency_km_per_litre": 45.0
+  }
+}
