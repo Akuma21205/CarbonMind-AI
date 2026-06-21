@@ -3,6 +3,12 @@
 **AI-powered personal carbon footprint coach for India.**  
 Track your CO₂ emissions, get personalized AI recommendations, and build eco-friendly habits — all powered by Gemini 2.5 Flash and LangGraph multi-agent orchestration.
 
+🚀 **Live Deployment Links:**
+- **Web App:** [https://carbonmind-ai-3a574.web.app](https://carbonmind-ai-3a574.web.app)
+- **API Docs:** [https://carbonmind-backend-219058451521.us-central1.run.app/docs](https://carbonmind-backend-219058451521.us-central1.run.app/docs)
+
+📖 **Deep Dive:** Check out the [Full Detailed Project Summary](PROJECT_SUMMARY.md) for a comprehensive breakdown of the challenge, solution, and evaluation metrics.
+
 ---
 
 ## 🏗️ Architecture
