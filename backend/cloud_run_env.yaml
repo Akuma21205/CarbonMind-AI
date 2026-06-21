@@ -1,4 +1,4 @@
-GEMINI_API_KEY: dummy
+GEMINI_API_KEY: "dummy"
 SECRET_KEY: change-me-to-a-long-random-secret-at-least-32-chars
 ALLOWED_ORIGINS: '["*"]'
 FIREBASE_CREDENTIALS_PATH: carbonmind-ai-3a574-firebase-adminsdk-fbsvc-454e31e911.json
